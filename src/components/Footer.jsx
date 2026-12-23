@@ -3,11 +3,11 @@ import { Home, Mail } from 'lucide-react';
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer id="contact" className="bg-navy-900 text-slate-300">
+    <footer id="contact" className="aurora text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <p className="flex items-center gap-2.5 text-lg font-extrabold text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-aurora-violet to-aurora-cyan">
               <Home size={18} aria-hidden />
             </span>
             House Price Prediction
@@ -23,6 +23,7 @@ export default function Footer() {
             <li><a className="hover:text-white" href="#home">Home</a></li>
             <li><a className="hover:text-white" href="#predict">Predict Price</a></li>
             <li><a className="hover:text-white" href="#about">About</a></li>
+            <li><a className="hover:text-white" href="#how">How it works</a></li>
             <li><a className="hover:text-white" href="#contact">Contact</a></li>
           </ul>
         </nav>

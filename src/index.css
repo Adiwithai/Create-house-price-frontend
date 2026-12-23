@@ -2,14 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+html { scroll-behavior: smooth; }
+body { @apply bg-[#f6f7fb] text-navy-900 antialiased; }
+::selection { @apply bg-indigo-200; }
+
+/* Aurora gradient mesh for dark sections */
+.aurora {
+  background:
+    radial-gradient(60rem 30rem at 15% -10%, rgba(124, 92, 255, 0.45), transparent 60%),
+    radial-gradient(50rem 26rem at 90% 0%, rgba(34, 211, 238, 0.35), transparent 55%),
+    radial-gradient(40rem 22rem at 55% 115%, rgba(52, 211, 153, 0.25), transparent 60%),
+    linear-gradient(180deg, #050b1a 0%, #081226 55%, #0b1b3a 100%);
+}
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+}
+.text-gradient {
+  background: linear-gradient(92deg, #a5b4fc, #67e8f9 55%, #6ee7b7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-body {
-  @apply bg-slate-50 text-navy-900 antialiased;
+/* Range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1 var(--fill, 50%), #e2e8f0 var(--fill, 50%));
+  outline: none;
+  cursor: pointer;
 }
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #6366f1;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+  transition: transform .15s ease;
+}
+input[type='range']::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type='range']::-moz-range-thumb {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; border: 3px solid #6366f1;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+}
+input[type='range']:focus-visible { box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25); }
 
-::selection {
-  @apply bg-indigo-200;
+/* Hide number spinners for cleaner inputs */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.shimmer {
+  background: linear-gradient(110deg, rgba(255,255,255,.08) 40%, rgba(255,255,255,.25) 50%, rgba(255,255,255,.08) 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
 }

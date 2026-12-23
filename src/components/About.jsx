@@ -1,43 +1,69 @@
-import { BrainCircuit, Database, Info } from 'lucide-react';
+import { BrainCircuit, Database, Info, MousePointerClick, Server, Sparkles } from 'lucide-react';
+
+const STEPS = [
+  { icon: MousePointerClick, step: '01', title: 'Describe the house',
+    text: 'Seven features — quality, living area, garage, basement, bathrooms, rooms, and year built — entered with sliders and steppers.' },
+  { icon: Server, step: '02', title: 'API validates & forwards',
+    text: 'The React app sends the features as JSON to the FastAPI backend, which validates every value before prediction.' },
+  { icon: BrainCircuit, step: '03', title: 'Model estimates the price',
+    text: 'A scikit-learn model trained on 1,458 real sales returns an estimate in US dollars, typically in under a second.' },
+];
 
 const CARDS = [
-  {
-    icon: BrainCircuit,
-    title: 'What this project does',
-    text: 'House Price Prediction estimates a house sale price from seven key features — quality, living area, garage, basement, bathrooms, rooms, and year built — through a FastAPI backend serving a trained scikit-learn model.',
-  },
-  {
-    icon: Database,
-    title: 'How Machine Learning helps',
-    text: 'The model learned price patterns from 1,458 real house sales (Kaggle House Prices dataset), validated with 5-fold cross-validation (RMSLE 0.156, R² 0.87). It captures how size, quality, and age combine to move prices.',
-  },
-  {
-    icon: Info,
-    title: 'Estimates, not guarantees',
-    text: 'Predictions are statistical estimates, not guaranteed market prices. Location, condition, renovations, and market timing also matter — always confirm with a professional appraisal before buying or selling.',
-  },
+  { icon: Database, title: 'Trained on real sales',
+    text: 'The Kaggle House Prices dataset (Ames, Iowa) with 5-fold cross-validation: RMSLE 0.156, R² 0.87, average error about $19.8k.' },
+  { icon: Sparkles, title: 'Why these seven features?',
+    text: 'Overall quality and living area are the strongest price drivers in the data. The seven-feature contract keeps the API simple while capturing most of the signal.' },
+  { icon: Info, title: 'Estimates, not guarantees',
+    text: 'Location, condition, renovations, and market timing also matter. Always confirm with a professional appraisal before buying or selling.' },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="bg-white py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-sm font-bold uppercase tracking-wide text-indigo-600">About</p>
-        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Data-driven house prices, explained simply
-        </h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {CARDS.map(({ icon: Icon, title, text }) => (
-            <article key={title} className="rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-100">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
-                <Icon size={20} aria-hidden />
-              </span>
-              <h3 className="mt-4 font-extrabold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
-            </article>
-          ))}
+    <>
+      <section id="how" className="scroll-mt-24 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-bold uppercase tracking-widest text-indigo-600">How it works</p>
+          <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            From seven details to a price, in three steps
+          </h2>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {STEPS.map(({ icon: Icon, step, title, text }) => (
+              <article key={step}
+                       className="group relative overflow-hidden rounded-[2rem] bg-white p-7 shadow-card ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-soft">
+                <span className="absolute -right-2 -top-4 font-display text-7xl font-extrabold text-indigo-50 transition group-hover:text-indigo-100" aria-hidden>
+                  {step}
+                </span>
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-aurora-violet to-indigo-500 text-white shadow-lg shadow-indigo-500/30">
+                  <Icon size={21} aria-hidden />
+                </span>
+                <h3 className="relative mt-5 font-display text-lg font-bold">{title}</h3>
+                <p className="relative mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="about" className="scroll-mt-24 bg-white py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-bold uppercase tracking-widest text-indigo-600">About the model</p>
+          <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            Data-driven house prices, explained simply
+          </h2>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {CARDS.map(({ icon: Icon, title, text }) => (
+              <article key={title} className="rounded-[2rem] bg-slate-50 p-7 ring-1 ring-slate-100 transition hover:ring-indigo-200">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+                  <Icon size={21} aria-hidden />
+                </span>
+                <h3 className="mt-5 font-display text-lg font-bold">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
