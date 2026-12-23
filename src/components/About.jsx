@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { BrainCircuit, Database, Info, MousePointerClick, Server, Sparkles } from 'lucide-react';
 
 const STEPS = [
@@ -23,23 +24,23 @@ export default function About() {
     <>
       <section id="how" className="scroll-mt-24 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-bold uppercase tracking-widest text-indigo-600">How it works</p>
-          <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <p className="eyebrow">How it works</p>
+          <h2 className="mt-2 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             From seven details to a price, in three steps
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {STEPS.map(({ icon: Icon, step, title, text }) => (
-              <article key={step}
-                       className="group relative overflow-hidden rounded-[2rem] bg-white p-7 shadow-card ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-soft">
-                <span className="absolute -right-2 -top-4 font-display text-7xl font-extrabold text-indigo-50 transition group-hover:text-indigo-100" aria-hidden>
+              <motion.article key={step} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-60px"}} transition={{duration:0.6}}
+                       className="group relative overflow-hidden rounded-[2rem] bg-white p-7 shadow-card ring-1 ring-forest-900/10 transition hover:-translate-y-1 hover:shadow-soft">
+                <span className="absolute -right-2 -top-4 font-display text-7xl font-extrabold text-sand transition group-hover:text-brass-300/50" aria-hidden>
                   {step}
                 </span>
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-aurora-violet to-indigo-500 text-white shadow-lg shadow-indigo-500/30">
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-forest-800 text-brass-300 shadow-card">
                   <Icon size={21} aria-hidden />
                 </span>
-                <h3 className="relative mt-5 font-display text-lg font-bold">{title}</h3>
-                <p className="relative mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
-              </article>
+                <h3 className="relative mt-5 font-display text-lg font-semibold">{title}</h3>
+                <p className="relative mt-2 text-sm leading-relaxed text-forest-800/70">{text}</p>
+              </motion.article>
             ))}
           </div>
         </div>
@@ -47,19 +48,19 @@ export default function About() {
 
       <section id="about" className="scroll-mt-24 bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-bold uppercase tracking-widest text-indigo-600">About the model</p>
-          <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <p className="eyebrow">About the model</p>
+          <h2 className="mt-2 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             Data-driven house prices, explained simply
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {CARDS.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="rounded-[2rem] bg-slate-50 p-7 ring-1 ring-slate-100 transition hover:ring-indigo-200">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+              <motion.article key={title} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-60px"}} transition={{duration:0.6}} className="rounded-[2rem] bg-ivory p-7 ring-1 ring-forest-900/10 transition hover:ring-brass-400">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brass-300/40 text-brass-600">
                   <Icon size={21} aria-hidden />
                 </span>
-                <h3 className="mt-5 font-display text-lg font-bold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
-              </article>
+                <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-forest-800/70">{text}</p>
+              </motion.article>
             ))}
           </div>
         </div>

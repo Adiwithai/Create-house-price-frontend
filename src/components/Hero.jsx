@@ -1,87 +1,119 @@
-import { ArrowRight, BrainCircuit, Gauge, Sparkles, TrendingUp } from 'lucide-react';
-import HouseIllustration from '../assets/HouseIllustration.jsx';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDown, ArrowRight, ShieldCheck } from 'lucide-react';
+import HousePreview from '../assets/HousePreview.jsx';
 
-const STATS = [
-  { value: '1,458', label: 'houses trained on' },
-  { value: '0.87', label: 'cross-validated R²' },
-  { value: '~$19.8k', label: 'average error (MAE)' },
-  { value: '<1s', label: 'prediction time' },
-];
+const DEMO = { OverallQual: 8, GrLivArea: 2400, GarageCars: 2, TotRmsAbvGrd: 8 };
+
+function AnimatedStat({ value, suffix = '', decimals = 0, label }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+  const reduce = useReducedMotion();
+  const [display, setDisplay] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) { setDisplay(value); return; }
+    const start = performance.now();
+    let raf;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / 1400);
+      setDisplay(value * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, value, reduce]);
+  return (
+    <div ref={ref}>
+      <dt className="font-display text-3xl font-semibold tabular-nums text-forest-900 sm:text-4xl">
+        {display.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}
+      </dt>
+      <dd className="mt-1 text-xs font-semibold uppercase tracking-wider text-forest-800/55">{label}</dd>
+    </div>
+  );
+}
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: (i) => ({ opacity: 1, y: 0, transition: { delay: i * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] } }),
+};
 
 export default function Hero() {
-  return (
-    <section id="home" className="aurora relative overflow-hidden text-white">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.13]"
-           style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)', backgroundSize: '72px 72px', maskImage: 'radial-gradient(70% 60% at 50% 35%, black, transparent)' }}
-           aria-hidden />
-      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-36 sm:px-6 lg:px-8 lg:pb-28 lg:pt-44">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="animate-fade-up">
-            <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-cyan-200">
-              <Sparkles size={14} aria-hidden /> AI-powered valuation
-            </span>
-            <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
-              Know what a home is <span className="text-gradient">really worth.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              Seven details in, one data-driven estimate out. Our Machine Learning
-              model learned from 1,458 real house sales to price yours in under a second.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a href="#predict"
-                 className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-aurora-violet to-indigo-500 px-7 py-4 font-bold text-white shadow-xl shadow-indigo-600/40 transition hover:shadow-indigo-500/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300/50">
-                Predict House Price
-                <ArrowRight size={18} className="transition group-hover:translate-x-1" aria-hidden />
-              </a>
-              <a href="#how" className="glass rounded-full px-7 py-4 font-bold text-white transition hover:bg-white/15">
-                How it works
-              </a>
-            </div>
-            <dl className="mt-14 grid max-w-xl grid-cols-2 gap-6 sm:grid-cols-4">
-              {STATS.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="font-display text-2xl font-bold">{stat.value}</dt>
-                  <dd className="mt-1 text-xs font-medium leading-snug text-slate-400">{stat.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const yArt = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const yText = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
-          <div className="relative animate-fade-up">
-            <div className="glass overflow-hidden rounded-[2rem] p-2 shadow-2xl shadow-black/40">
-              <div className="overflow-hidden rounded-[1.6rem]">
-                <HouseIllustration />
+  return (
+    <section id="home" ref={ref} className="paper relative overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8 lg:pb-24 lg:pt-40">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+          <motion.div style={{ y: yText }}>
+            <motion.p custom={0} variants={fadeUp} initial="hidden" animate="show" className="eyebrow">
+              AI property valuation · Ames, Iowa data
+            </motion.p>
+            <motion.h1 custom={1} variants={fadeUp} initial="hidden" animate="show"
+              className="mt-5 font-display text-5xl font-semibold leading-[1.02] tracking-tight text-forest-900 sm:text-6xl lg:text-7xl">
+              What is a home <em className="text-brass-600">truly</em> worth?
+            </motion.h1>
+            <motion.p custom={2} variants={fadeUp} initial="hidden" animate="show"
+              className="mt-6 max-w-xl text-lg leading-relaxed text-forest-800/75">
+              An estate-grade valuation instrument, powered by Machine Learning.
+              Describe a property in seven details and receive a data-driven
+              estimate — transparent, instant, and honest about its limits.
+            </motion.p>
+            <motion.div custom={3} variants={fadeUp} initial="hidden" animate="show"
+              className="mt-9 flex flex-wrap items-center gap-4">
+              <motion.a href="#predict" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
+                className="group inline-flex items-center gap-2 rounded-full bg-forest-800 px-7 py-4 font-bold text-ivory shadow-soft transition hover:bg-forest-700">
+                Begin valuation
+                <ArrowRight size={18} className="text-brass-300 transition group-hover:translate-x-1" aria-hidden />
+              </motion.a>
+              <a href="#how" className="inline-flex items-center gap-2 rounded-full px-6 py-4 font-bold text-forest-900 ring-1 ring-forest-900/20 transition hover:bg-white">
+                <ShieldCheck size={18} className="text-brass-600" aria-hidden /> How it works
+              </a>
+            </motion.div>
+            <motion.dl custom={4} variants={fadeUp} initial="hidden" animate="show"
+              className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-forest-900/10 pt-8">
+              <AnimatedStat value={1458} label="Sales learned from" />
+              <AnimatedStat value={0.87} decimals={2} label="Cross-validated R²" />
+              <AnimatedStat value={19.8} prefix="" suffix="k" label="Avg. error, USD" />
+            </motion.dl>
+          </motion.div>
+
+          <motion.div style={{ y: yArt }} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }} className="relative">
+            <div className="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-forest-900/10">
+              <div className="flex items-center justify-between border-b border-forest-900/10 px-6 py-4">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-forest-800/60">Property preview</p>
+                <span className="rounded-full bg-brass-300/40 px-3 py-1 text-xs font-bold text-brass-600">Live</span>
               </div>
-              <div className="flex items-center justify-between px-5 py-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Live model</p>
-                  <p className="font-display font-bold">Linear Regression · log target</p>
-                </div>
-                <span className="flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-bold text-emerald-300">
-                  <TrendingUp size={14} aria-hidden /> CV RMSLE 0.156
-                </span>
+              <div className="bg-gradient-to-b from-[#fdfaf3] to-sand/60 px-4 pt-4">
+                <HousePreview values={DEMO} />
+              </div>
+              <div className="grid grid-cols-3 divide-x divide-forest-900/10 border-t border-forest-900/10 text-center">
+                {[['Quality', '8 / 10'], ['Living area', '2,400 sq ft'], ['Rooms', '8']].map(([k, v]) => (
+                  <div key={k} className="px-2 py-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-forest-800/50">{k}</p>
+                    <p className="mt-0.5 font-display text-lg font-semibold">{v}</p>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="glass absolute -left-4 top-8 hidden animate-float items-center gap-3 rounded-2xl px-4 py-3 shadow-xl sm:flex">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/20 text-cyan-300">
-                <Gauge size={18} aria-hidden />
-              </span>
-              <div>
-                <p className="text-xs text-slate-400">Quality score</p>
-                <p className="font-display text-sm font-bold">7 / 10 · Above average</p>
-              </div>
-            </div>
-            <div className="glass absolute -bottom-6 right-6 hidden animate-float items-center gap-3 rounded-2xl px-4 py-3 shadow-xl [animation-delay:1.2s] sm:flex">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-400/20 text-violet-300">
-                <BrainCircuit size={18} aria-hidden />
-              </span>
-              <div>
-                <p className="text-xs text-slate-400">Example estimate</p>
-                <p className="font-display text-sm font-bold">$229,789.97 USD</p>
-              </div>
-            </div>
-          </div>
+            <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -left-3 top-10 hidden rounded-2xl bg-forest-800 px-4 py-3 text-ivory shadow-soft sm:block">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-brass-300">Example estimate</p>
+              <p className="font-display text-xl font-semibold">$229,789.97</p>
+            </motion.div>
+          </motion.div>
         </div>
+        <motion.a href="#predict" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
+          className="mx-auto mt-16 flex w-fit flex-col items-center gap-1 text-xs font-bold uppercase tracking-[0.2em] text-forest-800/50">
+          Scroll
+          <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity }}>
+            <ArrowDown size={16} aria-hidden />
+          </motion.span>
+        </motion.a>
       </div>
     </section>
   );
