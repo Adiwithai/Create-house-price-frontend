@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import HousePreview from '../assets/HousePreview.jsx';
 import {
   AlertCircle, Bath, CalendarDays, Car, LayoutGrid, Loader2,
   Minus, Plus, Ruler, Sparkles, Star, Warehouse,
@@ -38,10 +40,10 @@ function SliderField({ name, label, icon: Icon, help, min, max, step = 1, unit =
                        values, onChange, error, format }) {
   const value = values[name];
   return (
-    <div className="rounded-3xl bg-slate-50 p-5 ring-1 ring-slate-100 transition hover:ring-indigo-200">
+    <div className="rounded-3xl bg-ivory p-5 ring-1 ring-forest-900/10 transition hover:ring-brass-400">
       <div className="flex items-start justify-between gap-3">
         <label htmlFor={name} className="flex items-center gap-2 text-sm font-bold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brass-300/40 text-brass-600">
             <Icon size={16} aria-hidden />
           </span>
           {label}
@@ -50,32 +52,32 @@ function SliderField({ name, label, icon: Icon, help, min, max, step = 1, unit =
           <input id={name} name={name} type="number" inputMode="numeric"
                  min={min} max={max} step={step} value={value} onChange={onChange}
                  aria-invalid={Boolean(error)} aria-describedby={`${name}-help`}
-                 className="w-20 rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-right font-display font-bold outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" />
-          {unit && <span className="text-xs font-semibold text-slate-500">{unit}</span>}
+                 className="w-20 rounded-xl border border-forest-900/15 bg-white px-2 py-1.5 text-right font-display font-bold outline-none transition focus:border-brass-500 focus:ring-4 focus:ring-brass-300/40" />
+          {unit && <span className="text-xs font-semibold text-forest-800/60">{unit}</span>}
         </div>
       </div>
       <input type="range" min={min} max={max} step={step} value={Number(value) || min}
              onChange={onChange} name={name} aria-label={`${label} slider`}
              style={{ '--fill': fillPercent(value, min, max) }}
              className="mt-4 w-full" />
-      <div className="mt-1.5 flex justify-between text-[11px] font-semibold text-slate-400">
+      <div className="mt-1.5 flex justify-between text-[11px] font-semibold text-forest-800/45">
         <span>{format ? format(min) : min.toLocaleString()}</span>
         <span>{format ? format(max) : max.toLocaleString()}</span>
       </div>
       {error
         ? <p role="alert" className="mt-1 text-sm font-semibold text-red-600">{error}</p>
-        : <p id={`${name}-help`} className="mt-1 text-xs text-slate-500">{help}</p>}
+        : <p id={`${name}-help`} className="mt-1 text-xs text-forest-800/60">{help}</p>}
     </div>
   );
 }
 
 function StepperField({ name, label, icon: Icon, help, min, max, values, setValue, error }) {
   const value = Number(values[name]) || 0;
-  const btn = 'flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-indigo-600 hover:text-white disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-indigo-600';
+  const btn = 'flex h-10 w-10 items-center justify-center rounded-full bg-white text-forest-800 shadow-sm ring-1 ring-forest-900/15 transition hover:bg-forest-800 hover:text-ivory disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-forest-800';
   return (
-    <div className="rounded-3xl bg-slate-50 p-5 ring-1 ring-slate-100 transition hover:ring-indigo-200">
+    <div className="rounded-3xl bg-ivory p-5 ring-1 ring-forest-900/10 transition hover:ring-brass-400">
       <span className="flex items-center gap-2 text-sm font-bold" id={`${name}-label`}>
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brass-300/40 text-brass-600">
           <Icon size={16} aria-hidden />
         </span>
         {label}
@@ -94,12 +96,12 @@ function StepperField({ name, label, icon: Icon, help, min, max, values, setValu
       <div className="mt-3 flex justify-center gap-1.5" aria-hidden>
         {Array.from({ length: max - min + 1 }, (_, i) => (
           <span key={i} className={`h-1.5 rounded-full transition-all ${
-            min + i <= value ? 'w-5 bg-indigo-500' : 'w-2.5 bg-slate-200'}`} />
+            min + i <= value ? 'w-5 bg-brass-500' : 'w-2.5 bg-sand'}`} />
         ))}
       </div>
       {error
         ? <p role="alert" className="mt-2 text-center text-sm font-semibold text-red-600">{error}</p>
-        : <p className="mt-2 text-center text-xs text-slate-500">{help}</p>}
+        : <p className="mt-2 text-center text-xs text-forest-800/60">{help}</p>}
     </div>
   );
 }
@@ -127,17 +129,31 @@ export default function PredictionForm({ onPredict, loading, serverError, fieldE
 
   return (
     <form onSubmit={handleSubmit} noValidate
-          className="rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-slate-100 sm:p-9">
+          className="rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-forest-900/10 sm:p-9">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Describe the house</h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Configure the property</h2>
+          <p className="mt-1 text-sm text-forest-800/60">
             Drag the sliders or type exact values. Example values are pre-filled.
           </p>
         </div>
-        <span className="rounded-full bg-indigo-50 px-3.5 py-1.5 text-xs font-bold text-indigo-700">
+        <span className="rounded-full bg-sand px-3.5 py-1.5 text-xs font-bold text-brass-600">
           7 features · instant result
         </span>
+      </div>
+
+
+      <div className="mt-7 overflow-hidden rounded-3xl ring-1 ring-forest-900/10">
+        <div className="bg-gradient-to-b from-[#fdfaf3] to-sand/70 px-3 pt-3">
+          <HousePreview values={values} />
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-forest-800 px-5 py-3 text-ivory">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brass-300">Live summary</p>
+          <p className="text-sm font-semibold">
+            Quality {values.OverallQual}/10 · {Number(values.GrLivArea || 0).toLocaleString()} sq ft ·{' '}
+            {values.TotRmsAbvGrd} rooms · {values.FullBath} bath · {values.GarageCars}-car garage · built {values.YearBuilt}
+          </p>
+        </div>
       </div>
 
       {serverError && (
@@ -174,15 +190,29 @@ export default function PredictionForm({ onPredict, loading, serverError, fieldE
       </div>
 
       <button type="submit" disabled={loading}
-              className="group mt-8 flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-aurora-violet via-indigo-600 to-blue-600 px-6 py-4.5 py-4 text-base font-bold text-white shadow-xl shadow-indigo-600/30 transition hover:shadow-indigo-500/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:opacity-80">
+              className="group mt-8 flex w-full items-center justify-center gap-2.5 rounded-full bg-forest-800 px-6 py-4 text-base font-bold text-ivory shadow-soft transition hover:bg-forest-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-brass-300 disabled:cursor-not-allowed disabled:opacity-80">
         {loading ? (
           <><Loader2 size={20} className="animate-spin" aria-hidden /> Analysing with AI model…</>
         ) : (
           <><Sparkles size={20} aria-hidden /> Predict Price</>
         )}
       </button>
-      {loading && <div className="shimmer mt-4 h-2 rounded-full" aria-hidden />}
-      <p className="mt-3.5 text-center text-xs text-slate-500">
+      <AnimatePresence>
+        {loading && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                      className="mt-5" aria-hidden>
+            <div className="h-2 overflow-hidden rounded-full bg-sand">
+              <motion.div className="h-full rounded-full bg-gradient-to-r from-brass-400 to-forest-600"
+                initial={{ width: '4%' }} animate={{ width: '92%' }}
+                transition={{ duration: 14, ease: 'easeOut' }} />
+            </div>
+            <p className="mt-2 text-center text-xs font-semibold text-forest-800/60">
+              Consulting the model — a sleeping server can take up to a minute to wake.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <p className="mt-3.5 text-center text-xs text-forest-800/60">
         Live prediction from the FastAPI + Machine Learning backend — never a fake value.
       </p>
     </form>
