@@ -59,7 +59,7 @@ export default function Home() {
               <p className="text-sm font-bold uppercase tracking-wide text-indigo-600">
                 Predict Price
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 What is your house worth?
               </h2>
               <p className="mt-3 text-slate-600">
