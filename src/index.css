@@ -61,3 +61,19 @@ input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Dark theme — deep forest night, same editorial identity */
+.dark body { @apply bg-forest-900 text-ivory; }
+.dark .paper {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212,175,95,.14), transparent),
+    linear-gradient(rgba(250,247,240,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250,247,240,.05) 1px, transparent 1px);
+}
+.dark .bg-ivory\/90 { background-color: rgba(10,32,21,.9) !important; }
+.dark .text-forest-900 { color: #faf7f0 !important; }
+.dark .text-forest-800\/80, .dark .text-forest-800\/70, .dark .text-forest-800\/60, .dark .text-forest-800\/50 { color: rgba(250,247,240,.72) !important; }
+.dark .bg-white, .dark .bg-white\/70 { background-color: rgba(255,255,255,.05) !important; }
+.dark .ring-forest-900\/10 { --tw-ring-color: rgba(255,255,255,.1) !important; }
+.dark .border-forest-900\/10 { border-color: rgba(255,255,255,.1) !important; }
+.dark .divide-forest-900\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255,255,255,.1) !important; }

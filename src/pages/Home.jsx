@@ -6,6 +6,7 @@ import PredictionForm from '../components/PredictionForm.jsx';
 import ResultCard from '../components/ResultCard.jsx';
 import History from '../components/History.jsx';
 import About from '../components/About.jsx';
+import Monitoring from '../components/Monitoring.jsx';
 import Footer from '../components/Footer.jsx';
 import { predictHousePrice, ApiError } from '../services/api.js';
 
@@ -100,6 +101,7 @@ export default function Home() {
           </div>
         </section>
         <History entries={history} onClear={() => setHistory([])} />
+        <Monitoring history={history} />
         <About />
       </main>
       <Footer />

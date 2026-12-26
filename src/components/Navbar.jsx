@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { checkBackendHealth } from '../services/api.js';
 
 const LINKS = [
@@ -8,12 +8,24 @@ const LINKS = [
   { label: 'How it works', href: '#how' },
   { label: 'The model', href: '#about' },
   { label: 'History', href: '#history' },
+  { label: 'Monitoring', href: '#monitoring' },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [health, setHealth] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(() => {
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) return saved === 'dark';
+    } catch { /* ignore */ }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  });
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* ignore */ }
+  }, [dark]);
 
   useEffect(() => {
     let cancelled = false;
@@ -55,6 +67,10 @@ export default function Navbar() {
             </span>
             {statusText}
           </span>
+          <button onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-800/5 ring-1 ring-forest-800/10 transition hover:bg-forest-800/10 dark:bg-white/10 dark:ring-white/15">
+            {dark ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
+          </button>
           <motion.a href="#predict" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
             className="group inline-flex items-center gap-1.5 rounded-full bg-forest-800 px-5 py-2.5 text-sm font-bold text-ivory shadow-card transition hover:bg-forest-700">
             Value a home
