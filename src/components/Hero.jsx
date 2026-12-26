@@ -3,7 +3,10 @@ import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'fr
 import { ArrowDown, ArrowRight, ShieldCheck } from 'lucide-react';
 import HousePreview from '../assets/HousePreview.jsx';
 
-const DEMO = { OverallQual: 8, GrLivArea: 2400, GarageCars: 2, TotRmsAbvGrd: 8 };
+// Matches the verified example payload (quality 7, 2,000 sq ft, 2 garage cars,
+// 1,000 sq ft basement, 2 full baths, 7 rooms, built 2005 -> $229,789.97),
+// so the hero "Example estimate" is a real backend result for the specs shown.
+const DEMO = { OverallQual: 7, GrLivArea: 2000, GarageCars: 2, TotRmsAbvGrd: 7 };
 
 function AnimatedStat({ value, suffix = '', decimals = 0, label }) {
   const ref = useRef(null);
@@ -92,7 +95,7 @@ export default function Hero() {
                 <HousePreview values={DEMO} />
               </div>
               <div className="grid grid-cols-3 divide-x divide-forest-900/10 border-t border-forest-900/10 text-center">
-                {[['Quality', '8 / 10'], ['Living area', '2,400 sq ft'], ['Rooms', '8']].map(([k, v]) => (
+                {[['Quality', '7 / 10'], ['Living area', '2,000 sq ft'], ['Rooms', '7']].map(([k, v]) => (
                   <div key={k} className="px-2 py-4">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-forest-800/50">{k}</p>
                     <p className="mt-0.5 font-display text-lg font-semibold">{v}</p>
