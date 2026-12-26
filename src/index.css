@@ -86,7 +86,8 @@ input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
 .dark .from-\[\#fdfaf3\] { --tw-gradient-from: #123524 !important; --tw-gradient-to: rgba(18,53,36,0) !important; }
 .dark .text-forest-800, .dark .text-forest-700,
 .dark .text-forest-800\/45, .dark .text-forest-800\/55,
-.dark .text-forest-800\/65 { color: rgba(250,247,240,.88) !important; }
+.dark .text-forest-800\/65, .dark .text-forest-800\/75,
+.dark .text-forest-800\/85, .dark .text-forest-800\/90 { color: rgba(250,247,240,.88) !important; }
 .dark .text-brass-600, .dark .text-brass-500 { color: #e3c98a !important; }
 .dark .text-red-600, .dark .text-red-700 { color: #fca5a5 !important; }
 .dark .bg-red-50 { background-color: rgba(220,38,38,.14) !important; }
