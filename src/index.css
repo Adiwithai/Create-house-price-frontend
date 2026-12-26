@@ -77,3 +77,27 @@ input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
 .dark .ring-forest-900\/10 { --tw-ring-color: rgba(255,255,255,.1) !important; }
 .dark .border-forest-900\/10 { border-color: rgba(255,255,255,.1) !important; }
 .dark .divide-forest-900\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255,255,255,.1) !important; }
+
+/* Dark-mode contrast fixes (WCAG AA): cream cards become dark surfaces,
+   all forest text variants become ivory, inputs/placeholders/borders visible */
+.dark .bg-ivory { background-color: #123524 !important; }
+.dark .bg-ivory\/95 { background-color: rgba(10,32,21,.95) !important; }
+.dark .bg-sand, .dark .bg-sand\/70 { background-color: rgba(212,175,95,.14) !important; }
+.dark .from-\[\#fdfaf3\] { --tw-gradient-from: #123524 !important; --tw-gradient-to: rgba(18,53,36,0) !important; }
+.dark .text-forest-800, .dark .text-forest-700,
+.dark .text-forest-800\/45, .dark .text-forest-800\/55,
+.dark .text-forest-800\/65 { color: rgba(250,247,240,.88) !important; }
+.dark .text-brass-600, .dark .text-brass-500 { color: #e3c98a !important; }
+.dark .text-red-600, .dark .text-red-700 { color: #fca5a5 !important; }
+.dark .bg-red-50 { background-color: rgba(220,38,38,.14) !important; }
+.dark .ring-red-100 { --tw-ring-color: rgba(248,113,113,.4) !important; }
+.dark .ring-forest-900\/15, .dark .ring-forest-900\/20 { --tw-ring-color: rgba(255,255,255,.22) !important; }
+.dark .border-forest-900\/15 { border-color: rgba(255,255,255,.3) !important; }
+.dark input[type="number"], .dark input[type="text"] {
+  background-color: rgba(255,255,255,.09) !important;
+  color: #faf7f0 !important; border-color: rgba(255,255,255,.35) !important;
+  color-scheme: dark;
+}
+.dark input::placeholder { color: rgba(250,247,240,.55) !important; }
+.dark input[type="range"] { accent-color: #d4af5f; }
+.dark .bg-brass-300\/40 { background-color: rgba(212,175,95,.22) !important; }
